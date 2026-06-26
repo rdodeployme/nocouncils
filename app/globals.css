@@ -1,0 +1,61 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-inter: "Inter", Arial, sans-serif;
+  --background: #f4f4f4;
+  --foreground: #050505;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-inter);
+}
+
+::selection {
+  background: #00ed00;
+  color: #050505;
+}
+
+.focus-ring {
+  @apply focus:outline-none focus-visible:ring-2 focus-visible:ring-junk-green focus-visible:ring-offset-2 focus-visible:ring-offset-white;
+}
+
+.panel {
+  @apply rounded-lg border border-zinc-200 bg-white shadow-panel;
+}
+
+.dark-panel {
+  @apply rounded-lg border border-zinc-800 bg-junk-charcoal text-white shadow-lift;
+}
+
+.btn-primary {
+  @apply focus-ring inline-flex min-h-12 items-center justify-center gap-2 rounded-md bg-junk-green px-5 py-3 text-sm font-black uppercase tracking-normal text-junk-black transition hover:-translate-y-0.5 hover:shadow-lift active:translate-y-0;
+}
+
+.btn-secondary {
+  @apply focus-ring inline-flex min-h-12 items-center justify-center gap-2 rounded-md border border-zinc-300 bg-white px-5 py-3 text-sm font-black uppercase tracking-normal text-junk-black transition hover:border-junk-black hover:bg-junk-black hover:text-white;
+}
+
+.btn-dark {
+  @apply focus-ring inline-flex min-h-12 items-center justify-center gap-2 rounded-md bg-junk-black px-5 py-3 text-sm font-black uppercase tracking-normal text-white transition hover:bg-zinc-800;
+}
+
+.input {
+  @apply focus-ring min-h-12 w-full rounded-md border border-zinc-300 bg-white px-4 py-3 text-base text-junk-black placeholder:text-zinc-500;
+}
+
+.label {
+  @apply text-xs font-black uppercase tracking-normal text-zinc-600;
+}
